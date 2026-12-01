@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд серверной инфраструктуры | ЛР №4</title>
+
+    <!-- Внешний способ (основной): стили проекта вынесены в css/styles.css -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Внутренний способ (точечно): стили, нужные только этой странице.
+         Расположен ПОСЛЕ внешнего файла, поэтому при равной
+         специфичности его правила переопределяют внешние. -->
+    <style>
+        /* Переопределение внешнего правила .rack-title (порядок в каскаде) */
+        .rack-title {
+            color: #16a085;
+        }
+
+        /* Абзац с демонстрацией внутреннего способа */
+        .demo-internal {
+            font-size: 14px;
+            color: rgb(0, 128, 0);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <h1 id="main-title">Дашборд серверной инфраструктуры</h1>
+        <nav class="main-nav">
+            <a href="#racks">Стойки и серверы</a>
+            <a href="#search">Поиск</a>
+            <a href="#incidents">Инциденты</a>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <p class="lead">
+            Сводка по состоянию стоек и серверов дата-центра: загрузка процессора (CPU)
+            и оперативной памяти (RAM), а также журнал инцидентов за текущие сутки.
+            Цветом выделены серверы с повышенной и критической нагрузкой.
+        </p>
+
+        <section id="racks" class="page-section">
+            <h2 class="section-title">Стойки и серверы</h2>
+
+            <article class="rack">
+                <h3 class="rack-title">Стойка A-01</h3>
+                <ul class="server-list">
+                    <li class="server-item">
+                        <span class="server-name">srv-web-01</span>
+                        <span class="server-metric">CPU: 34%</span>
+                        <span class="server-metric">RAM: 52%</span>
+                    </li>
+                    <li class="server-item">
+                        <span class="server-name">srv-web-02</span>
+                        <span class="server-metric">CPU: 41%</span>
+                        <span class="server-metric">RAM: 58%</span>
+                    </li>
+                    <li class="server-item server-item--warning">
+                        <span class="server-name">srv-db-01</span>
+                        <span class="server-metric">CPU: 78%</span>
+                        <span class="server-metric">RAM: 85%</span>
+                    </li>
+                    <li class="server-item server-item--critical">
+                        <span class="server-name">srv-db-02</span>
+                        <span class="server-metric">CPU: 96%</span>
+                        <span class="server-metric">RAM: 91%</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="rack">
+                <h3 class="rack-title">Стойка B-02</h3>
+                <ul class="server-list">
+                    <li class="server-item">
+                        <span class="server-name">srv-app-01</span>
+                        <span class="server-metric">CPU: 22%</span>
+                        <span class="server-metric">RAM: 40%</span>
+                    </li>
+                    <li class="server-item server-item--warning">
+                        <span class="server-name">srv-app-02</span>
+                        <span class="server-metric">CPU: 67%</span>
+                        <span class="server-metric">RAM: 72%</span>
+                    </li>
+                    <li class="server-item">
+                        <span class="server-name">srv-backup-01</span>
+                        <span class="server-metric">CPU: 12%</span>
+                        <span class="server-metric">RAM: 30%</span>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="search" class="page-section">
+            <h2 class="section-title">Поиск сервера</h2>
+            <form class="search-form" action="#">
+                <label class="search-label" for="server-filter">Имя сервера:</label>
+                <input type="text" id="server-filter" name="server-filter" placeholder="например, srv-db-01">
+            </form>
+        </section>
+
+        <aside id="incidents" class="page-section incident-log">
+            <h2 class="section-title">Журнал инцидентов</h2>
+            <ul class="incident-list">
+                <li class="incident-item incident-item--critical">
+                    <span class="incident-time">12:34</span>
+                    srv-db-02: загрузка CPU превысила 95%
+                </li>
+                <li class="incident-item incident-item--warning">
+                    <span class="incident-time">12:20</span>
+                    srv-db-01: использование RAM выше 80%
+                </li>
+                <li class="incident-item incident-item--resolved">
+                    <span class="incident-time">11:05</span>
+                    srv-web-02: кратковременная потеря связи (устранено)
+                </li>
+                <li class="incident-item">
+                    <span class="incident-time">09:47</span>
+                    srv-backup-01: резервное копирование завершено
+                </li>
+            </ul>
+
+            <!-- Демонстрация каскада и специфичности: итоговый цвет задаёт
+                 встроенный стиль, хотя в CSS есть правила с классом,
+                 тегом+классом и идентификатором -->
+            <p id="cascade-note" class="cascade-note" style="color: rgb(211, 84, 0);">
+                Каскад: этот абзац оранжевый, потому что встроенный стиль
+                сильнее правил по id, тегу и классу.
+            </p>
+        </aside>
+    </main>
+
+    <footer class="page-footer">
+        <p class="page-footer-text">&copy; 2026 Лабораторная работа №4</p>
+    </footer>
+
+    <!-- Встроенный способ (точечно): атрибут style у конкретного элемента.
+         Вместе с внутренним способом демонстрируется на одном абзаце. -->
+    <p class="demo-internal" style="text-decoration: underline;">
+        Этот абзац стилизован внутренним (класс в &lt;style&gt;) и встроенным (атрибут style) CSS.
+    </p>
+
+</body>
+</html>
