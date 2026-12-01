@@ -1,0 +1,306 @@
+   Лабораторная работа №4. Дашборд серверной инфраструктуры
+/* ---------- 1. Сброс и базовые стили ---------- */
+
+/* Универсальный селектор: сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Селектор тега: базовая типографика страницы */
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2c3e50;
+    background-color: rgb(236, 240, 241);
+}
+
+/* Групповой селектор: общий стиль всех заголовков */
+h1,
+h2,
+h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Вводный абзац */
+.lead {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-style: italic;
+    text-align: justify;
+    color: #34495e;
+}
+
+/* Псевдоэлемент: первая буква абзаца */
+.lead::first-letter {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2980b9;
+}
+
+/* Псевдоэлемент: первая строка абзаца */
+.lead::first-line {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- 2. Шапка и навигация ---------- */
+
+.page-header {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #1a252f;
+}
+
+/* Селектор идентификатора */
+#main-title {
+    font-size: 28px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* Дочерний селектор: навигация — непосредственный потомок шапки */
+.page-header > .main-nav {
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Комбинированный селектор (потомок): ссылки внутри навигации */
+.main-nav a {
+    margin: 0 10px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(189, 195, 199);
+}
+
+/* Псевдокласс :hover */
+.main-nav a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+/* Псевдокласс :focus (навигация с клавиатуры) */
+.main-nav a:focus {
+    outline: 2px solid orange;
+    color: #ffffff;
+}
+
+
+/* ---------- 3. Секции и стойки ---------- */
+
+.page-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.section-title {
+    margin-bottom: 15px;
+    font-size: 22px;
+    text-align: left;
+    text-decoration: underline;
+    color: #2980b9;
+}
+
+.rack {
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    background-color: rgba(52, 152, 219, 0.08);
+}
+
+.rack-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #34495e;
+}
+
+/* Псевдоэлемент ::before: значок перед названием стойки */
+.rack-title::before {
+    content: "▣ ";
+    color: #2980b9;
+}
+
+
+/* ---------- 4. Список серверов ---------- */
+
+.server-list {
+    list-style: none;
+}
+
+/* Дочерний селектор ul > li */
+.server-list > li {
+    padding: 8px 10px;
+    font-size: 15px;
+    text-align: left;
+}
+
+/* Псевдокласс :first-child: первый сервер стойки выделен */
+.server-list > li:first-child {
+    font-weight: 700;
+}
+
+/* Псевдокласс :nth-child: «зебра» для чётных строк */
+.server-list > li:nth-child(even) {
+    background-color: rgba(44, 62, 80, 0.06);
+}
+
+.server-list > li:hover {
+    background-color: rgba(41, 128, 185, 0.15);
+}
+
+.server-name {
+    display: inline-block;
+    min-width: 130px;
+    font-family: 'Courier New', monospace;
+}
+
+.server-metric {
+    margin-left: 15px;
+    font-size: 14px;
+    color: rgb(127, 140, 141);
+}
+
+/* Модификатор: повышенная нагрузка */
+.server-item--warning .server-metric {
+    font-weight: 700;
+    color: #d35400;
+}
+
+/* Модификатор: критическая нагрузка (именованный цвет) */
+.server-item--critical {
+    color: red;
+}
+
+.server-item--critical .server-metric {
+    font-weight: 700;
+    color: #c0392b;
+}
+
+/* Псевдоэлемент ::after: предупреждающий знак после имени */
+.server-item--critical .server-name::after {
+    content: " ⚠";
+}
+
+
+/* ---------- 5. Форма поиска ---------- */
+
+.search-label {
+    margin-right: 10px;
+    font-weight: 700;
+}
+
+/* Селектор атрибута */
+input[type="text"] {
+    padding: 6px 10px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 15px;
+    color: #2c3e50;
+    border: 1px solid rgb(189, 195, 199);
+}
+
+/* Псевдокласс :focus для поля ввода */
+input[type="text"]:focus {
+    outline: none;
+    border-color: #2980b9;
+    background-color: rgba(41, 128, 185, 0.1);
+}
+
+
+/* ---------- 6. Журнал инцидентов ---------- */
+
+.incident-list {
+    list-style: none;
+}
+
+.incident-list > li {
+    padding: 8px 0;
+    font-size: 15px;
+    text-align: left;
+    color: #34495e;
+    border-bottom: 1px solid rgba(44, 62, 80, 0.15);
+}
+
+.incident-time {
+    margin-right: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+}
+
+/* Псевдоэлемент ::before: цветной маркер события (по умолчанию — норма) */
+.incident-list > li::before {
+    content: "● ";
+    color: #27ae60;
+}
+
+/* Специфичность (0,2,1) выше, чем у .incident-list > li::before (0,1,2),
+   поэтому цвет маркера переопределяется */
+.incident-list > .incident-item--critical::before {
+    color: red;
+}
+
+.incident-list > .incident-item--warning::before {
+    color: orange;
+}
+
+.incident-item--critical {
+    font-weight: 700;
+    color: #c0392b;
+}
+
+/* Устранённый инцидент: зачёркнут и приглушён */
+.incident-item--resolved {
+    text-decoration: line-through;
+    color: rgb(127, 140, 141);
+}
+
+
+/* ---------- 7. Каскад и специфичность ---------- */
+
+/* (0,1,0) — селектор класса */
+.cascade-note {
+    margin-top: 15px;
+    font-size: 14px;
+    color: gray;
+}
+
+/* (0,1,1) — тег + класс: сильнее предыдущего */
+p.cascade-note {
+    color: navy;
+}
+
+/* (1,0,0) — идентификатор: сильнее тега и класса */
+#cascade-note {
+    color: #8e44ad;
+}
+
+/* Встроенный style в HTML (1,0,0,0) переопределяет все правила выше */
+
+
+/* ---------- 8. Подвал ---------- */
+
+.page-footer {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #1a252f;
+}
+
+.page-footer-text {
+    font-size: 14px;
+    text-align: center;
+    text-transform: none;
+    color: rgb(189, 195, 199);
+}
