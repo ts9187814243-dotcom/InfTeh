@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глоссарий терминов веб-разработки</title>
+</head>
+<body>
+
+    <header>
+        <h1>Глоссарий терминов веб-разработки</h1>
+        <nav aria-label="Основная навигация">
+            <ul>
+                <li><a href="#alphabet">Алфавитный указатель</a></li>
+                <li><a href="#terms">Термины</a></li>
+                <li><a href="#about">О глоссарии</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="alphabet">
+            <h2>Алфавитный указатель</h2>
+            <nav aria-label="Алфавитный указатель">
+                <ul>
+                    <li><a href="#letter-a">А</a></li>
+                    <li><a href="#letter-d">Д</a></li>
+                    <li><a href="#letter-k">К</a></li>
+                    <li><a href="#letter-r">Р</a></li>
+                    <li><a href="#letter-s">С</a></li>
+                    <li><a href="#letter-t">Т</a></li>
+                    <li><a href="#letter-e">Э</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <section id="terms">
+            <h2>Термины</h2>
+
+            <section id="letter-a">
+                <h3>А</h3>
+                <article>
+                    <h4>Адаптивная вёрстка</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Подход, при котором страница подстраивается под размер экрана устройства.</dd>
+                        <dt>Пример</dt>
+                        <dd>Тег <code>&lt;meta name="viewport"&gt;</code> в разделе <code>&lt;head&gt;</code>.</dd>
+                    </dl>
+                </article>
+                <article>
+                    <h4>Атрибут</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Дополнительный параметр HTML-тега, задающий его свойства.</dd>
+                        <dt>Пример</dt>
+                        <dd>Атрибут <code>href</code> в теге <code>&lt;a href="#terms"&gt;</code>.</dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-d">
+                <h3>Д</h3>
+                <article>
+                    <h4>Доступность (a11y)</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Свойство страницы быть удобной для всех пользователей, в том числе использующих вспомогательные технологии.</dd>
+                        <dt>Пример</dt>
+                        <dd>Осмысленный атрибут <code>alt</code> у изображений.</dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-k">
+                <h3>К</h3>
+                <article>
+                    <h4>Коммит</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Зафиксированное в Git состояние проекта с пояснительным сообщением.</dd>
+                        <dt>Пример</dt>
+                        <dd><code>git commit -m "Добавлена структура HTML"</code></dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-r">
+                <h3>Р</h3>
+                <article>
+                    <h4>Репозиторий</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Хранилище проекта вместе с историей его изменений.</dd>
+                        <dt>Пример</dt>
+                        <dd>Проект на платформе GitHub или GitVerse.</dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-s">
+                <h3>С</h3>
+                <article>
+                    <h4>Семантическая вёрстка</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Выбор HTML-тегов по смыслу содержимого, а не по внешнему виду.</dd>
+                        <dt>Пример</dt>
+                        <dd>Использование <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> и <code>&lt;main&gt;</code> вместо <code>&lt;div&gt;</code>.</dd>
+                    </dl>
+                </article>
+                <article>
+                    <h4>Скринридер</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Программа, озвучивающая содержимое экрана для слабовидящих и незрячих пользователей.</dd>
+                        <dt>Пример</dt>
+                        <dd>NVDA, VoiceOver.</dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-t">
+                <h3>Т</h3>
+                <article>
+                    <h4>Тег</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Конструкция языка HTML, обозначающая начало или конец элемента разметки.</dd>
+                        <dt>Пример</dt>
+                        <dd><code>&lt;p&gt;</code> и <code>&lt;/p&gt;</code>.</dd>
+                    </dl>
+                </article>
+            </section>
+
+            <section id="letter-e">
+                <h3>Э</h3>
+                <article>
+                    <h4>Элемент</h4>
+                    <dl>
+                        <dt>Определение</dt>
+                        <dd>Открывающий тег, содержимое и закрывающий тег как единое целое.</dd>
+                        <dt>Пример</dt>
+                        <dd><code>&lt;p&gt;Текст абзаца&lt;/p&gt;</code></dd>
+                    </dl>
+                </article>
+            </section>
+        </section>
+
+        <aside id="about">
+            <h2>О глоссарии</h2>
+            <section>
+                <h3>Правило добавления термина</h3>
+                <ol>
+                    <li>Определить первую букву термина и найти (или создать) раздел этой буквы.</li>
+                    <li>Добавить в раздел <code>&lt;article&gt;</code> с заголовком <code>&lt;h4&gt;</code>.</li>
+                    <li>Описать термин в списке <code>&lt;dl&gt;</code>: определение и пример.</li>
+                    <li>Для новой буквы добавить ссылку в алфавитный указатель.</li>
+                </ol>
+            </section>
+        </aside>
+
+        <aside>
+            <h2>Полезные ссылки</h2>
+            <ul>
+                <li><a href="https://developer.mozilla.org/ru/docs/Web/HTML">MDN: HTML</a></li>
+                <li><a href="https://validator.w3.org/">Валидатор W3C</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Самостоятельная работа №2. Семантическая вёрстка.</p>
+        <p>Студент: Трушинский С.А., группа: ПИЖ-б-о-26-2</p>
+    </footer>
+
+</body>
+</html>
