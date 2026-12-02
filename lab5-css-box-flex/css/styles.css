@@ -1,0 +1,482 @@
+/* ---------- 1. Блочная модель: сброс и базовые стили ---------- */
+
+/* Единый расчёт размеров: width/height включают padding и border.
+   Выполняется один раз и не дублируется в компонентах. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    color: #2c3e50;
+    background-color: #ecf0f1;
+}
+
+/* Обнуление стандартных отступов браузера */
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ---------- 2. Каркас страницы ---------- */
+
+/* Flex-контейнер: боковая панель + рабочая область (главная ось — row) */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Рабочая область: занимает всё оставшееся место.
+   min-width: 0 позволяет ей сжиматься, не выталкивая длинное содержимое */
+.dashboard__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+
+/* ---------- 3. Боковая панель и навигация ---------- */
+
+/* «Липкая» панель: sticky работает, потому что align-self: flex-start
+   не даёт ей растянуться на всю высоту каркаса, а height задана явно */
+.dashboard__sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 240px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100vh;
+    padding: 20px 16px;
+    overflow-y: auto;
+    background-color: #2c3e50;
+}
+
+.dashboard__logo {
+    font-size: 18px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* display: block — ссылка занимает всю ширину панели */
+.nav__link {
+    display: block;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    color: #ecf0f1;
+}
+
+.nav__link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav__link--active {
+    border-left-color: #1abc9c;
+    background-color: rgb(52, 73, 94);
+}
+
+/* margin-top: auto прижимает версию к низу колонки */
+.dashboard__version {
+    margin-top: auto;
+    font-size: 12px;
+    color: rgb(189, 195, 199);
+}
+
+
+/* ---------- 4. Строка заголовка ---------- */
+
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.topbar__title {
+    font-size: 20px;
+}
+
+.topbar__status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar__time {
+    font-family: Consolas, monospace;
+    color: #7f8c8d;
+}
+
+
+/* ---------- 5. Секции и статусы ---------- */
+
+.summary,
+.racks,
+.incidents,
+.demo {
+    padding: 16px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+/* Журнал растягивается и занимает свободное место рабочей области */
+.incidents {
+    flex: 1;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+/* display: inline-flex: статус остаётся строчным элементом
+   (например, в абзаце .rack__meta), а точка выравнивается по центру */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.status--ok {
+    color: #ffffff;
+    background-color: #27ae60;
+}
+
+.status--warning {
+    color: #2c3e50;
+    background-color: orange;
+}
+
+.status--critical {
+    color: #ffffff;
+    background-color: #c0392b;
+}
+
+
+/* ---------- 6. Сводка: flex-grow / flex-shrink ---------- */
+
+/* Одна строка без переноса: коэффициенты grow и shrink
+   у плиток разные, поэтому свободное место делится неравномерно */
+.summary__row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #d5dbdb;
+    border-top: 4px solid #1abc9c;
+    background-color: #f8f9f9;
+}
+
+/* Базовый размер у всех плиток 200px.
+   Свободное место делится 1 : 2 : 1 (grow = 1, 2, 1).
+   Пример: контейнер 1000px, gap 2×16 = 32px:
+   свободно 1000 − 32 − 600 = 368px, доли 92 / 184 / 92 px,
+   итоговая ширина 292 / 384 / 292 px.
+   При нехватке места плитки сжимаются пропорционально
+   flex-shrink × flex-basis; у .metric--disk shrink = 0 — не сжимается */
+.metric--cpu {
+    flex: 1 1 200px;
+}
+
+.metric--ram {
+    flex: 2 1 200px;
+}
+
+.metric--disk {
+    flex: 1 0 200px;
+}
+
+.metric__name {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #7f8c8d;
+}
+
+.metric__value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.metric__note {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+
+/* ---------- 7. Стойки: перенос, align-content, order ---------- */
+
+/* flex-wrap переносит карточки на новую линию.
+   align-content: flex-start собирает линии вверху контейнера;
+   без него при заданной min-height линии растянулись бы по высоте */
+.racks__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 16px;
+    min-height: 340px;
+}
+
+/* flex-basis в процентах: примерно три стойки в строке,
+   min-width не даёт карточке стать слишком узкой */
+.rack {
+    flex: 1 1 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 240px;
+    padding: 14px;
+    border: 1px solid #d5dbdb;
+    border-top: 4px solid #1abc9c;
+    background-color: #f8f9f9;
+}
+
+/* order: аварийная стойка выводится первой, хотя в DOM идёт третьей.
+   Порядок в DOM, а значит и порядок для скринридеров, не меняется */
+.rack--critical {
+    order: -1;
+    border-top-color: red;
+}
+
+.rack__title {
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Строчный контекст: chip и status расположены в потоке строки */
+.rack__meta {
+    line-height: 1.9;
+}
+
+/* display: inline-block: элемент в потоке строки, но принимает padding и border */
+.chip {
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px solid #bdc3c7;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+
+/* ---------- 8. Список серверов ---------- */
+
+.server-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+}
+
+/* Вложенный flex-контейнер: строка сервера */
+.server {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    font-size: 14px;
+    background-color: rgba(44, 62, 80, 0.05);
+}
+
+/* Длинное имя обрезается многоточием: для этого нужны
+   min-width: 0 (разрешает flex-элементу сжиматься меньше содержимого),
+   overflow: hidden, text-overflow: ellipsis и white-space: nowrap */
+.server__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-family: Consolas, monospace;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.server__load {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: rgb(127, 140, 141);
+}
+
+
+/* ---------- 9. Журнал инцидентов ---------- */
+
+.incident-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+}
+
+.incident {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-left: 3px solid #bdc3c7;
+    font-size: 14px;
+}
+
+/* align-self: время прижато к верху строки, даже если текст занимает несколько строк */
+.incident__time {
+    flex: 0 0 48px;
+    align-self: flex-start;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+}
+
+.incident__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.incident--warning {
+    border-left-color: orange;
+}
+
+.incident--critical {
+    border-left-color: red;
+    background-color: rgba(231, 76, 60, 0.08);
+}
+
+
+/* ---------- 10. Демонстрация блочной модели ---------- */
+
+.demo__subtitle {
+    margin: 16px 0 8px;
+    font-size: 15px;
+    color: #34495e;
+}
+
+.demo__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+/* Для сравнения: размеры бокса при border-box (глобальный сброс выше):
+   width 200px включает padding 16px×2 и border 2px×2, итого 200px */
+.demo-box {
+    flex: 0 0 auto;
+    width: 200px;
+    padding: 16px;
+    border: 2px solid #2980b9;
+    font-size: 13px;
+    background-color: rgba(41, 128, 185, 0.08);
+}
+
+/* Исключение: content-box на одном элементе.
+   width 200px относится только к содержимому, padding и border добавляются сверху:
+   200 + 16×2 + 2×2 = 236px. Проверяется в DevTools (вкладка Layout / Computed) */
+.demo-box--content {
+    box-sizing: content-box;
+}
+
+.demo__stack {
+    flex: 1 1 240px;
+    padding: 12px;
+    border: 1px dashed #7f8c8d;
+}
+
+.demo__p {
+    padding: 8px 12px;
+    font-size: 13px;
+    background-color: rgba(26, 188, 156, 0.2);
+}
+
+/* Вертикальные внешние отступы соседних блоков схлопываются:
+   берётся большее значение (32px), а не сумма (48px) */
+.demo__p--first {
+    margin: 0 0 32px;
+}
+
+.demo__p--second {
+    margin: 16px 0 0;
+}
+
+/* Предотвращение схлопывания: дочерние элементы flex-контейнера
+   не схлопывают отступы, расстояние становится равным 32 + 16 = 48px */
+.demo__stack--flex {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------- 11. Адаптивность: row → column ---------- */
+
+@media (max-width: 768px) {
+    /* Каркас перестраивается в колонку: панель сверху, контент снизу */
+    .dashboard {
+        flex-direction: column;
+    }
+
+    /* Панель больше не «липкая»; align-self сбрасывается,
+       иначе по поперечной оси (теперь горизонтальной) она сузилась бы до содержимого */
+    .dashboard__sidebar {
+        position: static;
+        flex: 0 0 auto;
+        align-self: stretch;
+        height: auto;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .dashboard__version {
+        display: none;
+    }
+
+    /* Плитки сводки становятся колонкой; flex-basis сбрасывается,
+       иначе 200px применились бы как высота */
+    .summary__row {
+        flex-direction: column;
+    }
+
+    .metric--cpu,
+    .metric--ram,
+    .metric--disk {
+        flex: 0 0 auto;
+    }
+}
