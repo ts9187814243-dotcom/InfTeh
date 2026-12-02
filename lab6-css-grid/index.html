@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд серверной инфраструктуры | ЛР №6</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Каркас: грид-контейнер с 8 именованными областями -->
+    <div class="dash">
+
+        <header class="dash__header">
+            <h1 class="dash__title">Дашборд серверной инфраструктуры</h1>
+            <div class="dash__meta">
+                <span class="status status--ok">Связь установлена</span>
+                <time class="dash__time" datetime="2026-12-01T10:15">10:15:22</time>
+            </div>
+        </header>
+
+        <section class="dash__alert" aria-label="Критичное уведомление">
+            <span class="status status--alarm">Критично</span>
+            <p class="dash__alert-text">srv-db-02 (стойка C-03): загрузка CPU 96 %, требуется вмешательство оператора</p>
+        </section>
+
+        <aside class="dash__sidebar">
+            <p class="dash__logo">ДЦ-Монитор</p>
+            <nav class="dash-nav" aria-label="Основная навигация">
+                <a class="dash-nav__link dash-nav__link--active" href="#summary">Сводка</a>
+                <a class="dash-nav__link" href="#racks">Стойки</a>
+                <a class="dash-nav__link" href="#widgets">Ресурсы</a>
+                <a class="dash-nav__link" href="#incidents">Инциденты</a>
+            </nav>
+            <p class="dash__version">Версия 1.0</p>
+        </aside>
+
+        <section class="dash__toolbar" aria-label="Легенда статусов">
+            <ul class="legend">
+                <li class="legend__item"><span class="status status--ok">Норма</span></li>
+                <li class="legend__item"><span class="status status--warn">Внимание</span></li>
+                <li class="legend__item"><span class="status status--alarm">Критично</span></li>
+            </ul>
+            <p class="dash__toolbar-note">Обновлено: 10:15:22, период опроса 5 с</p>
+        </section>
+
+        <!-- Основное содержимое: вложенный грид (summary, racks, widgets) -->
+        <main class="dash__content">
+
+            <section class="dash__summary panel" id="summary" aria-labelledby="summary-title">
+                <h2 class="panel__title" id="summary-title">Сводка</h2>
+                <div class="kpi-grid">
+                    <article class="kpi">
+                        <h3 class="kpi__name">Серверов под наблюдением</h3>
+                        <p class="kpi__value">10</p>
+                    </article>
+                    <article class="kpi">
+                        <h3 class="kpi__name">Средняя загрузка CPU</h3>
+                        <p class="kpi__value">56 %</p>
+                    </article>
+                    <article class="kpi">
+                        <h3 class="kpi__name">Средняя загрузка RAM</h3>
+                        <p class="kpi__value">64 %</p>
+                    </article>
+                    <article class="kpi kpi--alarm">
+                        <h3 class="kpi__name">Открытых инцидентов</h3>
+                        <p class="kpi__value">2</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dash__racks panel" id="racks" aria-labelledby="racks-title">
+                <h2 class="panel__title" id="racks-title">Стойки и серверы</h2>
+                <div class="rack-grid">
+
+                    <article class="rack">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка A-01</h3>
+                            <span class="status status--warn">Внимание</span>
+                        </header>
+                        <p class="rack__meta">Зал 1, юниты U1–U42</p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-web-01">srv-web-01</span>
+                                <span class="server__load">CPU 34 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-web-02">srv-web-02</span>
+                                <span class="server__load">CPU 41 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-db-01">srv-db-01</span>
+                                <span class="server__load">CPU 78 %</span>
+                                <span class="status status--warn">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-database-replica-eu-central-02">srv-database-replica-eu-central-02</span>
+                                <span class="server__load">CPU 52 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="rack">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка B-02</h3>
+                            <span class="status status--ok">Норма</span>
+                        </header>
+                        <p class="rack__meta">Зал 1, юниты U1–U42</p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-app-01">srv-app-01</span>
+                                <span class="server__load">CPU 22 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-app-02">srv-app-02</span>
+                                <span class="server__load">CPU 67 %</span>
+                                <span class="status status--warn">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-backup-01">srv-backup-01</span>
+                                <span class="server__load">CPU 12 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="rack rack--alarm">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка C-03</h3>
+                            <span class="status status--alarm">Авария</span>
+                        </header>
+                        <p class="rack__meta">Зал 2, юниты U1–U42</p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-cache-01">srv-cache-01</span>
+                                <span class="server__load">CPU 88 %</span>
+                                <span class="status status--warn">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-db-02">srv-db-02</span>
+                                <span class="server__load">CPU 96 %</span>
+                                <span class="status status--alarm">Критично</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-mq-01">srv-mq-01</span>
+                                <span class="server__load">CPU 71 %</span>
+                                <span class="status status--warn">Внимание</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Виджеты разного размера: dense-упаковка -->
+            <section class="dash__widgets panel" id="widgets" aria-labelledby="widgets-title">
+                <h2 class="panel__title" id="widgets-title">Ресурсы</h2>
+                <div class="widgets">
+
+                    <article class="widget widget--wide">
+                        <h3 class="widget__title">Загрузка CPU по стойкам</h3>
+                        <ul class="widget__rows">
+                            <li class="meter-row">
+                                <span class="meter-row__label">A-01</span>
+                                <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="51" aria-label="Загрузка CPU стойки A-01">51 %</meter>
+                                <span class="meter-row__value">51 %</span>
+                            </li>
+                            <li class="meter-row">
+                                <span class="meter-row__label">B-02</span>
+                                <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="34" aria-label="Загрузка CPU стойки B-02">34 %</meter>
+                                <span class="meter-row__value">34 %</span>
+                            </li>
+                            <li class="meter-row">
+                                <span class="meter-row__label">C-03</span>
+                                <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="85" aria-label="Загрузка CPU стойки C-03">85 %</meter>
+                                <span class="meter-row__value">85 %</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="widget widget--wide">
+                        <h3 class="widget__title">Электропитание</h3>
+                        <p class="widget__value">12,8 кВт</p>
+                        <ul class="widget__rows">
+                            <li class="meter-row">
+                                <span class="meter-row__label">ИБП-1</span>
+                                <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="62" aria-label="Нагрузка ИБП-1">62 %</meter>
+                                <span class="meter-row__value">62 %</span>
+                            </li>
+                            <li class="meter-row">
+                                <span class="meter-row__label">ИБП-2</span>
+                                <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="58" aria-label="Нагрузка ИБП-2">58 %</meter>
+                                <span class="meter-row__value">58 %</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="widget">
+                        <h3 class="widget__title">Температура</h3>
+                        <p class="widget__value">24 °C</p>
+                        <p class="widget__note">Норма до 27 °C</p>
+                    </article>
+
+                    <article class="widget">
+                        <h3 class="widget__title">Диски</h3>
+                        <p class="widget__value">4,2 ТБ</p>
+                        <p class="widget__note">свободно из 12 ТБ</p>
+                    </article>
+
+                    <article class="widget">
+                        <h3 class="widget__title">Трафик</h3>
+                        <p class="widget__value">3,4 Гбит/с</p>
+                        <p class="widget__note">пик за сутки 5,1 Гбит/с</p>
+                    </article>
+
+                    <article class="widget">
+                        <h3 class="widget__title">SSH-сессии</h3>
+                        <p class="widget__value">14</p>
+                        <p class="widget__note">активных подключений</p>
+                    </article>
+
+                    <article class="widget">
+                        <h3 class="widget__title">Доступность</h3>
+                        <p class="widget__value">99,98 %</p>
+                        <p class="widget__note">за последние 30 суток</p>
+                    </article>
+
+                    <article class="widget widget--full">
+                        <h3 class="widget__title">Резервное копирование</h3>
+                        <p class="widget__note">Последнее копирование завершено успешно в 09:47, следующее запланировано на 21:00.</p>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="dash__telemetry panel" aria-labelledby="telemetry-title">
+            <h2 class="panel__title" id="telemetry-title">Телеметрия</h2>
+            <ul class="telemetry__list">
+                <li class="meter-row">
+                    <span class="meter-row__label">Температура</span>
+                    <meter class="meter-row__meter" min="10" max="40" low="27" high="32" optimum="20" value="24" aria-label="Температура в зале">24 °C</meter>
+                    <span class="meter-row__value">24 °C</span>
+                </li>
+                <li class="meter-row">
+                    <span class="meter-row__label">Влажность</span>
+                    <meter class="meter-row__meter" min="0" max="100" low="60" high="75" optimum="40" value="46" aria-label="Влажность в зале">46 %</meter>
+                    <span class="meter-row__value">46 %</span>
+                </li>
+                <li class="meter-row">
+                    <span class="meter-row__label">Нагрузка ИБП</span>
+                    <meter class="meter-row__meter" min="0" max="100" low="60" high="85" optimum="30" value="60" aria-label="Нагрузка ИБП">60 %</meter>
+                    <span class="meter-row__value">60 %</span>
+                </li>
+                <li class="meter-row">
+                    <span class="meter-row__label">Задержка</span>
+                    <meter class="meter-row__meter" min="0" max="100" low="30" high="60" optimum="10" value="12" aria-label="Задержка сети">12 мс</meter>
+                    <span class="meter-row__value">12 мс</span>
+                </li>
+                <li class="meter-row">
+                    <span class="meter-row__label">Потери пакетов</span>
+                    <meter class="meter-row__meter" min="0" max="5" low="1" high="2" optimum="0" value="0.3" aria-label="Потери пакетов">0,3 %</meter>
+                    <span class="meter-row__value">0,3 %</span>
+                </li>
+            </ul>
+        </aside>
+
+        <aside class="dash__incidents panel" id="incidents" aria-labelledby="incidents-title">
+            <h2 class="panel__title" id="incidents-title">Журнал инцидентов</h2>
+            <ul class="incident-list">
+                <li class="incident incident--alarm">
+                    <time class="incident__time" datetime="12:34">12:34</time>
+                    <p class="incident__text">srv-db-02: загрузка CPU превысила 95 %</p>
+                    <span class="status status--alarm incident__status">Критично</span>
+                </li>
+                <li class="incident incident--warn">
+                    <time class="incident__time" datetime="12:20">12:20</time>
+                    <p class="incident__text">srv-db-01: использование RAM выше 80 %</p>
+                    <span class="status status--warn incident__status">Внимание</span>
+                </li>
+                <li class="incident">
+                    <time class="incident__time" datetime="11:05">11:05</time>
+                    <p class="incident__text">srv-web-02: кратковременная потеря связи, канал восстановлен</p>
+                    <span class="status status--ok incident__status">Устранено</span>
+                </li>
+                <li class="incident">
+                    <time class="incident__time" datetime="09:47">09:47</time>
+                    <p class="incident__text">srv-backup-01: резервное копирование завершено</p>
+                    <span class="status status--ok incident__status">Норма</span>
+                </li>
+            </ul>
+        </aside>
+
+        <footer class="dash__footer">
+            <p>&copy; 2026 Лабораторная работа №6. CSS Grid Layout.</p>
+            <p>Студент: Трушинский С.А., группа: ПИЖ-б-о-26-2</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
