@@ -1,0 +1,613 @@
+/* ===== 1. Переменные ===== */
+:root {
+    /* Размеры каркаса и сеток */
+    --gap: 12px;
+    --gap-sm: calc(var(--gap) / 2);
+    --sidebar-width: 220px;
+    --aside-width: 280px;
+    --card-min: 160px;
+    --widget-min: 200px;
+    --rack-min: 260px;
+    --row-min: 96px;
+    --label-max: 7.5rem;
+    --meter-height: 0.75rem;
+    --accent-width: 4px;
+    --radius: 8px;
+
+    /* Типографика */
+    --font-main: 'Segoe UI', Tahoma, Arial, sans-serif;
+    --font-mono: Consolas, 'Courier New', monospace;
+    --fs-small: 0.8125rem;
+    --fs-base: 0.9375rem;
+    --fs-lg: 1.125rem;
+    --fs-title: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+    --fs-value: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+
+    /* Цвета */
+    --color-bg: #ecf0f1;
+    --color-surface: #ffffff;
+    --color-border: #d0d7de;
+    --color-text: #2c3e50;
+    --color-muted: #7f8c8d;
+    --color-light: #bdc3c7;
+    --color-dark: #1a252f;
+    --color-accent: #1abc9c;
+    --color-ok: #27ae60;
+    --color-warn: orange;
+    --color-alarm: #c0392b;
+    --border: 1px solid var(--color-border);
+}
+
+
+/* ===== 2. Сброс и базовые стили ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Панель: общий вид блоков с содержимым */
+.panel {
+    padding: var(--gap);
+    border: var(--border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+}
+
+.panel__title {
+    margin-bottom: var(--gap);
+    font-size: var(--fs-lg);
+}
+
+
+/* ===== 3. Каркас: 8 именованных областей ===== */
+
+/* Колонки: боковая панель | основное содержимое | правая колонка.
+   minmax(0, 1fr) разрешает средней колонке сжиматься, не выталкивая содержимое.
+   Строки: шапка, уведомление, легенда, телеметрия, инциденты (1fr), подвал.
+   Контент занимает две строки (content), поэтому карта остаётся прямоугольной */
+.dash {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--aside-width);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas:
+        "header  header  header"
+        "alert   alert   alert"
+        "sidebar toolbar toolbar"
+        "sidebar content telemetry"
+        "sidebar content incidents"
+        "footer  footer  footer";
+    gap: var(--gap);
+    min-height: 100vh;
+    padding: var(--gap);
+}
+
+.dash__header {
+    grid-area: header;
+}
+
+.dash__alert {
+    grid-area: alert;
+}
+
+.dash__sidebar {
+    grid-area: sidebar;
+}
+
+.dash__toolbar {
+    grid-area: toolbar;
+}
+
+.dash__content {
+    grid-area: content;
+}
+
+.dash__telemetry {
+    grid-area: telemetry;
+}
+
+.dash__incidents {
+    grid-area: incidents;
+}
+
+.dash__footer {
+    grid-area: footer;
+}
+
+
+/* ===== 4. Шапка, уведомление, подвал (Flexbox внутри областей) ===== */
+.dash__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+    padding: var(--gap) calc(var(--gap) * 1.5);
+    border-radius: var(--radius);
+    color: #ffffff;
+    background-color: var(--color-dark);
+}
+
+.dash__title {
+    font-size: var(--fs-title);
+}
+
+.dash__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.dash__time {
+    font-family: var(--font-mono);
+    color: var(--color-light);
+}
+
+.dash__alert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap);
+    padding: var(--gap);
+    border: var(--border);
+    border-left: var(--accent-width) solid var(--color-alarm);
+    border-radius: var(--radius);
+    background-color: rgba(192, 57, 43, 0.08);
+}
+
+.dash__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--gap);
+    padding: var(--gap) calc(var(--gap) * 1.5);
+    border-radius: var(--radius);
+    font-size: var(--fs-small);
+    color: var(--color-light);
+    background-color: var(--color-dark);
+}
+
+
+/* ===== 5. Боковая панель ===== */
+.dash__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap) * 2);
+    padding: var(--gap);
+    border-radius: var(--radius);
+    background-color: var(--color-text);
+}
+
+.dash__logo {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* margin-top: auto прижимает версию к низу колонки */
+.dash__version {
+    margin-top: auto;
+    font-size: var(--fs-small);
+    color: var(--color-light);
+}
+
+.dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+.dash-nav__link {
+    display: block;
+    padding: var(--gap);
+    border-left: var(--accent-width) solid transparent;
+    text-decoration: none;
+    color: var(--color-bg);
+}
+
+.dash-nav__link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dash-nav__link--active {
+    border-left-color: var(--color-accent);
+    background-color: rgb(52, 73, 94);
+}
+
+
+/* ===== 6. Панель легенды ===== */
+.dash__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+    padding: var(--gap);
+    border: var(--border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.dash__toolbar-note {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+}
+
+
+/* ===== 7. Основное содержимое: вложенный грид ===== */
+
+/* Вторая карта областей — внутри <main>: три блока друг под другом */
+.dash__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "summary"
+        "racks"
+        "widgets";
+    align-content: start;
+    gap: var(--gap);
+}
+
+.dash__summary {
+    grid-area: summary;
+}
+
+.dash__racks {
+    grid-area: racks;
+}
+
+.dash__widgets {
+    grid-area: widgets;
+}
+
+
+/* ===== 8. Статусы и шкалы ===== */
+
+/* Статус: текст + цвет, смысл не зависит только от цвета */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    padding: 2px var(--gap);
+    font-size: var(--fs-small);
+    white-space: nowrap;
+}
+
+.status::before {
+    content: "";
+    width: var(--gap-sm);
+    height: var(--gap-sm);
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.status--ok {
+    color: #ffffff;
+    background-color: var(--color-ok);
+}
+
+.status--warn {
+    color: var(--color-text);
+    background-color: var(--color-warn);
+}
+
+.status--alarm {
+    color: #ffffff;
+    background-color: var(--color-alarm);
+}
+
+meter {
+    width: 100%;
+    height: var(--meter-height);
+}
+
+/* Строка «подпись — шкала — значение».
+   fit-content(): колонка подписи по содержимому, но не шире --label-max */
+.meter-row {
+    display: grid;
+    grid-template-columns: fit-content(var(--label-max)) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--gap);
+    font-size: var(--fs-small);
+}
+
+.meter-row__value {
+    font-family: var(--font-mono);
+    text-align: right;
+}
+
+
+/* ===== 9. Сводка: auto-fit ===== */
+
+/* auto-fit: пустые треки схлопываются, плитки растягиваются на всю ширину */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+    grid-auto-rows: minmax(var(--row-min), auto);
+    gap: var(--gap);
+}
+
+/* Flexbox внутри плитки: подпись сверху, значение внизу */
+.kpi {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--gap-sm);
+    padding: var(--gap);
+    border: var(--border);
+    border-top: var(--accent-width) solid var(--color-accent);
+    background-color: #f8f9f9;
+}
+
+.kpi--alarm {
+    border-top-color: var(--color-alarm);
+}
+
+.kpi__name {
+    font-size: var(--fs-small);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.kpi__value {
+    font-size: var(--fs-value);
+    font-weight: 700;
+}
+
+
+/* ===== 10. Стойки и серверы ===== */
+.rack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--rack-min), 1fr));
+    gap: var(--gap);
+}
+
+/* Грид → Flexbox: карточка стойки — вертикальный flex-контейнер */
+.rack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: var(--gap);
+    border: var(--border);
+    border-top: var(--accent-width) solid var(--color-accent);
+    background-color: #f8f9f9;
+}
+
+.rack--alarm {
+    border-top-color: var(--color-alarm);
+}
+
+.rack__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.rack__title {
+    font-size: var(--fs-base);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.rack__meta {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+}
+
+.server-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+/* Flexbox → Грид: строка сервера — грид-контейнер.
+   minmax(0, 1fr): имя занимает остаток и обрезается многоточием;
+   minmax(min-content, max-content): колонка нагрузки по размеру содержимого;
+   auto: колонка статуса */
+.server {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, max-content) auto;
+    align-items: center;
+    column-gap: var(--gap);
+    padding: var(--gap-sm) var(--gap);
+    font-size: var(--fs-small);
+    background-color: rgba(44, 62, 80, 0.05);
+}
+
+.server__name {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.server__load {
+    color: var(--color-muted);
+}
+
+
+/* ===== 11. Виджеты: dense, span, именованные линии ===== */
+
+/* auto-fill + dense: сетка плотно упаковывает виджеты разного размера,
+   заполняя «дыры» более поздними элементами.
+   Линии widgets-start / widgets-end — собственные именованные линии */
+.widgets {
+    display: grid;
+    grid-template-columns: [widgets-start] repeat(auto-fill, minmax(var(--widget-min), 1fr)) [widgets-end];
+    grid-auto-rows: minmax(var(--row-min), auto);
+    grid-auto-flow: dense;
+    gap: var(--gap);
+}
+
+/* Грид → Flexbox: содержимое виджета выстраивается колонкой */
+.widget {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    padding: var(--gap);
+    border: var(--border);
+    background-color: #f8f9f9;
+}
+
+/* Виджеты-«кирпичи»: растяжение на 2 столбца и на всю ширину (по именованным линиям) */
+.widget--wide {
+    grid-column: span 2;
+}
+
+.widget--full {
+    grid-column: widgets-start / widgets-end;
+}
+
+.widget__title {
+    font-size: var(--fs-small);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.widget__value {
+    font-size: var(--fs-value);
+    font-weight: 700;
+}
+
+.widget__note {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+}
+
+.widget__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+
+/* ===== 12. Телеметрия ===== */
+.telemetry__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+
+/* ===== 13. Журнал инцидентов: именованные линии incident-* ===== */
+.incident-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+/* Грид с именованными линиями incident-time / incident-text:
+   время | текст; статус — в колонке текста под ним */
+.incident {
+    display: grid;
+    grid-template-columns: [incident-time] auto [incident-text] minmax(0, 1fr);
+    gap: var(--gap-sm) var(--gap);
+    padding: var(--gap);
+    border-left: var(--accent-width) solid var(--color-light);
+    font-size: var(--fs-small);
+}
+
+.incident__time {
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.incident__status {
+    grid-column: incident-text;
+    justify-self: start;
+}
+
+.incident--warn {
+    border-left-color: var(--color-warn);
+}
+
+.incident--alarm {
+    border-left-color: var(--color-alarm);
+    background-color: rgba(192, 57, 43, 0.08);
+}
+
+
+/* ===== 14. Адаптивность каркаса ===== */
+
+/* Планшет: правая колонка уходит вниз, карта областей меняется,
+   разметка HTML остаётся прежней */
+@media (max-width: 1100px) {
+    .dash {
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto auto 1fr auto;
+        grid-template-areas:
+            "header  header"
+            "alert   alert"
+            "sidebar toolbar"
+            "sidebar content"
+            "sidebar telemetry"
+            "sidebar incidents"
+            "footer  footer";
+    }
+}
+
+/* Телефон: одна колонка */
+@media (max-width: 720px) {
+    .dash {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            "header"
+            "alert"
+            "sidebar"
+            "toolbar"
+            "content"
+            "telemetry"
+            "incidents"
+            "footer";
+    }
+
+    .dash-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .dash__version {
+        display: none;
+    }
+
+    /* В одну колонку виджеты не растягиваются на 2 столбца */
+    .widgets {
+        grid-template-columns: [widgets-start] minmax(0, 1fr) [widgets-end];
+    }
+
+    .widget--wide {
+        grid-column: auto;
+    }
+}
