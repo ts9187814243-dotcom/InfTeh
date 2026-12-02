@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд серверной инфраструктуры | ЛР №5</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Каркас: боковая панель + рабочая область -->
+    <div class="dashboard">
+
+        <aside class="dashboard__sidebar">
+            <h2 class="dashboard__logo">ДЦ-Монитор</h2>
+            <nav class="nav" aria-label="Основная навигация">
+                <a class="nav__link nav__link--active" href="#summary">Сводка</a>
+                <a class="nav__link" href="#racks">Стойки</a>
+                <a class="nav__link" href="#incidents">Инциденты</a>
+                <a class="nav__link" href="#demo">Блочная модель</a>
+            </nav>
+            <p class="dashboard__version">Версия 1.0</p>
+        </aside>
+
+        <main class="dashboard__main">
+
+            <!-- Строка заголовка -->
+            <header class="topbar">
+                <h1 class="topbar__title">Дашборд серверной инфраструктуры</h1>
+                <div class="topbar__status">
+                    <span class="status status--ok">Связь установлена</span>
+                    <time class="topbar__time" datetime="2026-12-01T10:15">10:15:22</time>
+                </div>
+            </header>
+
+            <!-- Сводка: плитки с разными коэффициентами flex-grow / flex-shrink -->
+            <section class="summary" id="summary">
+                <h2 class="section-title">Сводка</h2>
+                <div class="summary__row">
+                    <article class="metric metric--cpu">
+                        <h3 class="metric__name">Загрузка CPU (среднее)</h3>
+                        <p class="metric__value">58 %</p>
+                    </article>
+                    <article class="metric metric--ram">
+                        <h3 class="metric__name">Использование RAM</h3>
+                        <p class="metric__value">66 %</p>
+                        <p class="metric__note">Занято 211 из 320 ГБ</p>
+                    </article>
+                    <article class="metric metric--disk">
+                        <h3 class="metric__name">Свободно на дисках</h3>
+                        <p class="metric__value">4,2 ТБ</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Стойки и серверы -->
+            <section class="racks" id="racks">
+                <h2 class="section-title">Стойки и серверы</h2>
+                <div class="racks__list">
+
+                    <article class="rack">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка A-01</h3>
+                        </header>
+                        <p class="rack__meta">
+                            <span class="chip">Зал 1</span>
+                            <span class="chip">U1–U42</span>
+                            <span class="status status--warning">Внимание</span>
+                        </p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-web-01">srv-web-01</span>
+                                <span class="server__load">CPU 34 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-web-02">srv-web-02</span>
+                                <span class="server__load">CPU 41 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-db-01">srv-db-01</span>
+                                <span class="server__load">CPU 78 %</span>
+                                <span class="status status--warning">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-database-replica-eu-central-02">srv-database-replica-eu-central-02</span>
+                                <span class="server__load">CPU 52 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="rack">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка B-02</h3>
+                        </header>
+                        <p class="rack__meta">
+                            <span class="chip">Зал 1</span>
+                            <span class="chip">U1–U42</span>
+                            <span class="status status--ok">Норма</span>
+                        </p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-app-01">srv-app-01</span>
+                                <span class="server__load">CPU 22 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-app-02">srv-app-02</span>
+                                <span class="server__load">CPU 67 %</span>
+                                <span class="status status--warning">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-backup-01">srv-backup-01</span>
+                                <span class="server__load">CPU 12 %</span>
+                                <span class="status status--ok">Норма</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Третья в DOM, но выводится первой (order: -1) -->
+                    <article class="rack rack--critical">
+                        <header class="rack__header">
+                            <h3 class="rack__title">Стойка C-03</h3>
+                        </header>
+                        <p class="rack__meta">
+                            <span class="chip">Зал 2</span>
+                            <span class="chip">U1–U42</span>
+                            <span class="status status--critical">Авария</span>
+                        </p>
+                        <ul class="server-list">
+                            <li class="server">
+                                <span class="server__name" title="srv-cache-01">srv-cache-01</span>
+                                <span class="server__load">CPU 88 %</span>
+                                <span class="status status--warning">Внимание</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-db-02">srv-db-02</span>
+                                <span class="server__load">CPU 96 %</span>
+                                <span class="status status--critical">Критично</span>
+                            </li>
+                            <li class="server">
+                                <span class="server__name" title="srv-mq-01">srv-mq-01</span>
+                                <span class="server__load">CPU 71 %</span>
+                                <span class="status status--warning">Внимание</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Журнал инцидентов -->
+            <section class="incidents" id="incidents">
+                <h2 class="section-title">Журнал инцидентов</h2>
+                <ul class="incident-list">
+                    <li class="incident incident--critical">
+                        <time class="incident__time" datetime="12:34">12:34</time>
+                        <span class="incident__text">srv-db-02: загрузка CPU превысила 95 %, запущена процедура перераспределения нагрузки</span>
+                        <span class="status status--critical">Критично</span>
+                    </li>
+                    <li class="incident incident--warning">
+                        <time class="incident__time" datetime="12:20">12:20</time>
+                        <span class="incident__text">srv-db-01: использование RAM выше 80 %</span>
+                        <span class="status status--warning">Внимание</span>
+                    </li>
+                    <li class="incident">
+                        <time class="incident__time" datetime="11:05">11:05</time>
+                        <span class="incident__text">srv-web-02: кратковременная потеря связи, канал восстановлен</span>
+                        <span class="status status--ok">Устранено</span>
+                    </li>
+                    <li class="incident">
+                        <time class="incident__time" datetime="09:47">09:47</time>
+                        <span class="incident__text">srv-backup-01: резервное копирование завершено</span>
+                        <span class="status status--ok">Норма</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Демонстрация блочной модели -->
+            <section class="demo" id="demo">
+                <h2 class="section-title">Демонстрация блочной модели</h2>
+
+                <h3 class="demo__subtitle">content-box и border-box</h3>
+                <div class="demo__row">
+                    <div class="demo-box demo-box--content">content-box: 200 + 2×16 + 2×2 = 236 px</div>
+                    <div class="demo-box">border-box: ровно 200 px, padding и border внутри</div>
+                </div>
+
+                <h3 class="demo__subtitle">Схлопывание внешних отступов</h3>
+                <div class="demo__row">
+                    <div class="demo__stack">
+                        <p class="demo__p demo__p--first">Обычный поток: margin-bottom 32px</p>
+                        <p class="demo__p demo__p--second">margin-top 16px. Расстояние 32 px (схлопывание)</p>
+                    </div>
+                    <div class="demo__stack demo__stack--flex">
+                        <p class="demo__p demo__p--first">Flex-контейнер: margin-bottom 32px</p>
+                        <p class="demo__p demo__p--second">margin-top 16px. Расстояние 48 px (без схлопывания)</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
